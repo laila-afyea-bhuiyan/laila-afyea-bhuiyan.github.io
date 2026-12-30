@@ -1,925 +1,166 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d19">
-  <meta name="description" content="Laila Afyea Bhuiyan - Computer Science and Engineering graduate exploring software development and emerging technologies.">
+  <meta name="description" content="Laila Afyea Bhuiyan, Computer Science and Engineering graduate. Explore projects in Python, algorithms, web development and machine learning.">
   <meta property="og:title" content="Laila Afyea Bhuiyan | Developer Portfolio">
-  <meta property="og:description" content="Explore my background, technical skills, education and learning journey.">
-
+  <meta property="og:description" content="Projects, technical skills, education and professional profile.">
   <title>Laila Afyea Bhuiyan | Developer Portfolio</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --bg: #080d19;
-      --surface: #101a2b;
-      --surface-light: #142239;
-      --text: #f2f6ff;
-      --muted: #9caec5;
-      --blue: #66b3ff;
-      --cyan: #65e2dc;
-      --purple: #a594ff;
-      --border: rgba(190,215,255,.12);
-      --max: 1120px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 85px;
-    }
-
-    body {
-      background:
-        radial-gradient(ellipse at 80% 5%, rgba(69,106,200,.13), transparent 32%),
-        var(--bg);
-      color: var(--text);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.75;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 4px;
-    }
-
-    .container {
-      width: min(90%, var(--max));
-      margin-inline: auto;
-    }
-
-    .gradient-text {
-      background: linear-gradient(100deg, var(--blue), var(--cyan), var(--purple));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8,13,25,.88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-    }
-
-    .logo {
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 700;
-      font-size: 23px;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: var(--cyan);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 13px;
-      color: var(--muted);
-      transition: color .25s;
-    }
-
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 440px;
-      height: 440px;
-      right: -100px;
-      top: 60px;
-      border-radius: 50%;
-      background: rgba(72,137,255,.13);
-      filter: blur(100px);
-    }
-
-    .hero-content {
-      padding-block: 95px;
-      max-width: 850px;
-    }
-
-    .eyebrow {
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-bottom: 23px;
-    }
-
-    .hero h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(43px, 7.5vw, 78px);
-      letter-spacing: -3px;
-      line-height: 1.1;
-      margin-bottom: 18px;
-    }
-
-    .hero-role {
-      color: #d2def0;
-      font-size: clamp(18px, 3vw, 24px);
-      margin-bottom: 20px;
-      font-weight: 500;
-    }
-
-    .hero-description {
-      max-width: 640px;
-      font-size: 16px;
-      color: var(--muted);
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 32px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 21px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      border: 1px solid var(--border);
-      transition: transform .25s, border-color .25s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      border-color: var(--blue);
-    }
-
-    .btn-primary {
-      background: linear-gradient(110deg, #287bdc, #6268dc);
-      color: white;
-      border: none;
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,.035);
-      color: var(--text);
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 23px;
-      margin-top: 45px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .hero-meta span::before {
-      content: "●";
-      color: var(--cyan);
-      font-size: 9px;
-      margin-right: 9px;
-    }
-
-    /* SHARED SECTIONS */
-
-    section {
-      padding: 85px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-label {
-      color: var(--cyan);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(30px, 4.5vw, 43px);
-      letter-spacing: -1.5px;
-      line-height: 1.2;
-      margin-bottom: 35px;
-    }
-
-    /* ABOUT */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.35fr .85fr;
-      gap: 30px;
-      align-items: start;
-    }
-
-    .about-copy {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .about-copy p + p {
-      margin-top: 17px;
-    }
-
-    .profile-card {
-      background: linear-gradient(145deg, var(--surface-light), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 25px;
-    }
-
-    .profile-card h3 {
-      font-family: "Space Grotesk", sans-serif;
-      margin-bottom: 18px;
-      font-size: 18px;
-    }
-
-    .profile-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-    }
-
-    .profile-row:last-child {
-      border-bottom: 0;
-    }
-
-    .profile-row span:first-child {
-      color: var(--muted);
-    }
-
-    .profile-row span:last-child {
-      color: var(--text);
-      text-align: right;
-      font-weight: 600;
-    }
-
-    /* SKILLS */
-
-    .skills-intro {
-      color: var(--muted);
-      margin-top: -20px;
-      margin-bottom: 28px;
-      font-size: 14px;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .skill-card {
-      background: linear-gradient(145deg, var(--surface), rgba(13,22,39,.9));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 23px;
-      transition: .25s ease;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(101,226,220,.45);
-    }
-
-    .skill-symbol {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 25px;
-      font-weight: 700;
-      color: var(--blue);
-      margin-bottom: 9px;
-    }
-
-    .skill-card h3 {
-      font-size: 14px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    /* EDUCATION */
-
-    .education-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 27px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-    }
-
-    .education-icon {
-      flex-shrink: 0;
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      color: var(--cyan);
-      background: rgba(101,226,220,.1);
-      font-size: 22px;
-    }
-
-    .education-card h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 18px;
-      line-height: 1.4;
-    }
-
-    .education-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 8px;
-    }
-
-    .year-tag {
-      display: inline-block;
-      margin-top: 13px;
-      padding: 4px 12px;
-      color: var(--cyan);
-      background: rgba(101,226,220,.09);
-      border-radius: 30px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    /* TRAINING AND ACTIVITIES */
-
-    .timeline {
-      display: grid;
-      gap: 16px;
-    }
-
-    .timeline-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 23px 25px;
-    }
-
-    .timeline-card h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 16px;
-      margin-bottom: 7px;
-    }
-
-    .timeline-card .organisation {
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .timeline-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* PROJECTS */
-
-    .project-panel {
-      background: linear-gradient(135deg, rgba(49,104,177,.13), rgba(129,102,219,.09));
-      border: 1px dashed rgba(113,174,239,.35);
-      border-radius: 14px;
-      padding: 34px;
-    }
-
-    .project-panel h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .project-panel p {
-      color: var(--muted);
-      max-width: 680px;
-      font-size: 14px;
-    }
-
-    .project-status {
-      display: inline-block;
-      margin-top: 20px;
-      font-size: 11px;
-      color: var(--cyan);
-      padding: 5px 12px;
-      background: rgba(101,226,220,.1);
-      border-radius: 30px;
-    }
-
-    /* CONTACT */
-
-    .contact-box {
-      max-width: 710px;
-    }
-
-    .contact-box > p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 620px;
-    }
-
-    .contact-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 28px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    footer strong {
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 760px) {
-      .nav-inner {
-        flex-direction: column;
-        padding: 13px 0;
-        gap: 9px;
-      }
-
-      .nav-links {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 18px;
-      }
-
-      .nav-links a {
-        font-size: 11px;
-      }
-
-      .hero {
-        min-height: 560px;
-      }
-
-      .hero h1 {
-        letter-spacing: -1.8px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      section {
-        padding: 65px 0;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .container {
-        width: 88%;
-      }
-
-      .skills-grid {
-        gap: 10px;
-      }
-
-      .skill-card {
-        padding: 17px;
-      }
-
-      .education-card {
-        padding: 20px;
-      }
-
-      .profile-row {
-        font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-      }
-    }
+    :root{--bg:#080d19;--surface:#101a2b;--surface2:#142239;--text:#f2f6ff;--muted:#9caec5;--blue:#66b3ff;--cyan:#65e2dc;--purple:#a594ff;--border:rgba(190,215,255,.12);--max:1120px}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background:radial-gradient(ellipse at 85% 5%,rgba(69,106,200,.13),transparent 32%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+    .container{width:min(90%,var(--max));margin-inline:auto}.gradient{background:linear-gradient(100deg,var(--blue),var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .navbar{position:sticky;top:0;z-index:100;background:rgba(8,13,25,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-family:"Space Grotesk",sans-serif;font-size:23px;font-weight:700;letter-spacing:-1px}.logo span{color:var(--cyan)}
+    .nav-links{list-style:none;display:flex;align-items:center;gap:23px}.nav-links a{font-size:12px;color:var(--muted);transition:.2s}.nav-links a:hover{color:var(--cyan)}
+    .hero{min-height:620px;display:flex;align-items:center;position:relative;isolation:isolate}.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:-100px;top:70px;border-radius:50%;background:rgba(72,137,255,.13);filter:blur(100px)}.hero-content{padding:90px 0;max-width:850px}
+    .eyebrow,.section-label{font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:3px;text-transform:uppercase}.eyebrow{margin-bottom:22px}.hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(42px,7vw,76px);line-height:1.1;letter-spacing:-2.8px;margin-bottom:18px}.role{font-size:clamp(18px,3vw,24px);font-weight:500;color:#d2def0;margin-bottom:18px}.intro{max-width:650px;color:var(--muted);font-size:15px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--border);transition:transform .2s,border-color .2s}.btn:hover{transform:translateY(-3px);border-color:var(--blue)}.primary{background:linear-gradient(110deg,#287bdc,#6268dc);border:0;color:white}.secondary{background:rgba(255,255,255,.035)}
+    .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;color:var(--muted);font-size:12px}.meta span:before{content:"●";font-size:8px;color:var(--cyan);margin-right:8px}
+    section{padding:78px 0;border-top:1px solid var(--border)}.section-label{margin-bottom:10px}.section-title{font-family:"Space Grotesk",sans-serif;font-size:clamp(29px,4.5vw,42px);letter-spacing:-1.2px;line-height:1.2;margin-bottom:30px}
+    .about-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:start}.about-copy{color:var(--muted);font-size:14px}.about-copy p+p{margin-top:15px}.panel,.skill,.project,.education,.journey-card{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:14px}.panel{padding:24px}.panel h3,.project h3,.journey-card h3{font-family:"Space Grotesk",sans-serif;margin-bottom:12px}.profile-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px}.profile-row:last-child{border:0}.profile-row span:first-child{color:var(--muted)}.profile-row span:last-child{text-align:right;font-weight:600}
+    .skills-intro{color:var(--muted);font-size:13px;margin-top:-14px;margin-bottom:25px}.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.skill{padding:20px;transition:.25s}.skill:hover,.project:hover{transform:translateY(-4px);border-color:rgba(101,226,220,.45)}.skill-code{font-family:"Space Grotesk",sans-serif;font-size:23px;font-weight:700;color:var(--blue);margin-bottom:7px}.skill h3{font-size:14px}.skill p{font-size:11px;color:var(--muted);margin-top:4px}
+    .education{padding:25px;display:flex;gap:18px;align-items:flex-start}.edu-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:rgba(101,226,220,.1);color:var(--cyan);font-size:20px;flex-shrink:0}.education h3{font-family:"Space Grotesk",sans-serif;font-size:17px;line-height:1.45}.education p{color:var(--muted);font-size:13px;margin-top:6px}.tag{display:inline-block;margin-top:11px;padding:4px 11px;border-radius:30px;background:rgba(101,226,220,.09);color:var(--cyan);font-size:10px;font-weight:700}
+    .journey-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.journey-card{padding:22px}.journey-card .org{font-size:11px;color:var(--cyan);font-weight:700;margin-bottom:8px}.journey-card p{font-size:13px;color:var(--muted)}
+    .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project{padding:24px;display:flex;flex-direction:column;min-height:285px;transition:.25s}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.project-type{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:var(--cyan);font-weight:700}.project-icon{font-size:20px;color:var(--blue)}.project h3{font-size:19px;line-height:1.35}.project p{font-size:13px;color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.tags span{font-size:10px;padding:4px 9px;border-radius:20px;color:#b9dcff;background:rgba(102,179,255,.1)}.project-links{display:flex;gap:17px;margin-top:auto;padding-top:22px}.project-links a{font-size:12px;font-weight:700;color:var(--cyan)}.project-links a:hover{text-decoration:underline}
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.contact-panel{padding:25px;background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:14px}.contact-panel h3{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:10px}.contact-panel p{font-size:13px;color:var(--muted)}.contact-item{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}.contact-item:last-child{border:0}.contact-item small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.2px}.contact-item a{color:var(--cyan);overflow-wrap:anywhere}.contact-item a:hover{text-decoration:underline}
+    footer{padding:24px 0;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}footer strong{color:var(--cyan)}
+    @media(max-width:760px){.nav-inner{flex-direction:column;padding:13px 0;gap:10px}.nav-links{justify-content:center;flex-wrap:wrap;gap:10px 17px}.nav-links a{font-size:11px}.hero{min-height:560px}.hero h1{letter-spacing:-1.5px}.about-grid,.contact-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.project-grid,.journey-grid{grid-template-columns:1fr}section{padding:62px 0}}
+    @media(max-width:390px){.container{width:88%}.skill{padding:16px}.project{padding:19px}.education{padding:19px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
 <header class="navbar">
   <div class="container nav-inner">
     <a class="logo" href="#home">Laila<span>.</span></a>
-
-    <nav aria-label="Main navigation">
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <nav aria-label="Main navigation"><ul class="nav-links">
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#journey">Journey</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
   </div>
 </header>
-
 <main>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="container hero-content">
-
+  <section class="hero" id="home"><div class="container hero-content">
     <div class="eyebrow">CSE GRADUATE · CLASS OF 2026</div>
-
-    <h1>
-      Hello, I'm<br>
-      <span class="gradient-text">Laila Afyea Bhuiyan.</span>
-    </h1>
-
-    <h2 class="hero-role">
-      Curious Mind. Creative Problem Solver.
-    </h2>
-
-    <p class="hero-description">
-      A Computer Science and Engineering graduate
-      passionate about technology, programming and
-      problem-solving. I'm exploring how ideas can
-      become useful digital experiences through code,
-      creativity and continuous learning.
-    </p>
-
-    <div class="button-row">
-      <a class="btn btn-primary" href="#projects">
-        Explore My Work ↗
-      </a>
-
-      <a class="btn btn-secondary"
-         href="https://github.com/laila-afyea-bhuiyan"
-         target="_blank" rel="noopener noreferrer">
-        GitHub Profile ↗
-      </a>
-
-      <a class="btn btn-secondary" href="#contact">
-        Let's Connect
-      </a>
+    <h1>Hello, I'm<br><span class="gradient">Laila Afyea Bhuiyan.</span></h1>
+    <h2 class="role">Curious Mind. Creative Problem Solver.</h2>
+    <p class="intro">A Computer Science and Engineering graduate interested in software development, algorithms and emerging technologies. I enjoy learning by building, approaching problems logically and turning ideas into practical digital solutions.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">Explore My Projects ↗</a>
+      <a class="btn secondary" href="Laila_Afyea_Bhuiyan_Resume.pdf" download>Download Resume ↓</a>
+      <a class="btn secondary" href="mailto:odree.afyea@gmail.com?subject=Professional%20Enquiry">Email Me ↗</a>
     </div>
+    <div class="meta"><span>Bangladesh</span><span>Computer Science & Engineering</span><span>Open to entry-level opportunities</span></div>
+  </div></section>
 
-    <div class="hero-meta">
-      <span>Based in Bangladesh</span>
-      <span>Open to learning opportunities</span>
-      <span>Always exploring</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-
-    <div class="section-label">01 / ABOUT ME</div>
-    <h2 class="section-title">Beyond the code.</h2>
-
+  <section id="about"><div class="container">
+    <div class="section-label">01 / ABOUT ME</div><h2 class="section-title">Beyond the code.</h2>
     <div class="about-grid">
-
       <div class="about-copy">
-        <p>
-          Hello! I'm Laila Afyea Bhuiyan, a recent
-          Computer Science and Engineering graduate
-          from the University of Creative Technology
-          Chittagong.
-        </p>
-
-        <p>
-          I enjoy exploring programming concepts,
-          understanding how technology works and
-          approaching challenges with logical thinking.
-          My interests include software development,
-          web technologies and emerging innovations.
-        </p>
-
-        <p>
-          I believe in learning by doing. I'm continuously
-          strengthening my technical foundation,
-          experimenting with new ideas and looking
-          forward to opportunities where I can learn,
-          contribute and grow alongside a team.
-        </p>
+        <p>Hello! I'm Laila Afyea Bhuiyan, a recent Computer Science and Engineering graduate from the University of Creative Technology Chittagong.</p>
+        <p>My interests include software development, programming, algorithms and machine learning. Through academic and personal project work, I have explored Python-based applications, pathfinding algorithms and machine-learning classification.</p>
+        <p>I value curiosity, structured problem-solving and continuous learning. I am looking to grow through practical experience, collaboration and opportunities to contribute to useful technology projects.</p>
       </div>
-
-      <aside class="profile-card">
-        <h3>Profile Overview</h3>
-
-        <div class="profile-row">
-          <span>Name</span>
-          <span>Laila Afyea Bhuiyan</span>
-        </div>
-
-        <div class="profile-row">
-          <span>Qualification</span>
-          <span>BSc in CSE</span>
-        </div>
-
-        <div class="profile-row">
-          <span>University</span>
-          <span>UCTC</span>
-        </div>
-
-        <div class="profile-row">
-          <span>Graduation</span>
-          <span>2026</span>
-        </div>
-
-        <div class="profile-row">
-          <span>Location</span>
-          <span>Bangladesh</span>
-        </div>
+      <aside class="panel"><h3>Profile Overview</h3>
+        <div class="profile-row"><span>Name</span><span>Laila Afyea Bhuiyan</span></div>
+        <div class="profile-row"><span>Degree</span><span>BSc in CSE</span></div>
+        <div class="profile-row"><span>University</span><span>UCTC</span></div>
+        <div class="profile-row"><span>Graduation</span><span>2026</span></div>
+        <div class="profile-row"><span>Location</span><span>Bangladesh</span></div>
       </aside>
-
     </div>
-  </div>
-</section>
+  </div></section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-
-    <div class="section-label">02 / TECHNICAL TOOLKIT</div>
-    <h2 class="section-title">Languages & technologies.</h2>
-
-    <p class="skills-intro">
-      Technologies I've studied and explored through
-      my Computer Science and Engineering journey.
-    </p>
-
+  <section id="skills"><div class="container">
+    <div class="section-label">02 / TECHNICAL TOOLKIT</div><h2 class="section-title">Languages & technologies.</h2>
+    <p class="skills-intro">Programming and web technologies studied and used across coursework and project work.</p>
     <div class="skills-grid">
-
-      <article class="skill-card">
-        <div class="skill-symbol">Py</div>
-        <h3>Python</h3>
-        <p>Programming language</p>
-      </article>
-
-      <article class="skill-card">
-        <div class="skill-symbol">C++</div>
-        <h3>C++</h3>
-        <p>Programming language</p>
-      </article>
-
-      <article class="skill-card">
-        <div class="skill-symbol">Java</div>
-        <h3>Java</h3>
-        <p>Object-oriented programming</p>
-      </article>
-
-      <article class="skill-card">
-        <div class="skill-symbol">HTML</div>
-        <h3>HTML5</h3>
-        <p>Web structure</p>
-      </article>
-
-      <article class="skill-card">
-        <div class="skill-symbol">CSS</div>
-        <h3>CSS3</h3>
-        <p>Web styling</p>
-      </article>
-
-      <article class="skill-card">
-        <div class="skill-symbol">JS</div>
-        <h3>JavaScript</h3>
-        <p>Web interactivity</p>
-      </article>
-
+      <article class="skill"><div class="skill-code">Py</div><h3>Python</h3><p>Programming · notebooks · Flask project</p></article>
+      <article class="skill"><div class="skill-code">C++</div><h3>C++</h3><p>Programming fundamentals</p></article>
+      <article class="skill"><div class="skill-code">Java</div><h3>Java</h3><p>Object-oriented programming</p></article>
+      <article class="skill"><div class="skill-code">HTML</div><h3>HTML5</h3><p>Web structure</p></article>
+      <article class="skill"><div class="skill-code">CSS</div><h3>CSS3</h3><p>Web styling and responsive layouts</p></article>
+      <article class="skill"><div class="skill-code">JS</div><h3>JavaScript</h3><p>Web interactivity</p></article>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<!-- EDUCATION -->
-<section id="education">
-  <div class="container">
+  <section id="education"><div class="container">
+    <div class="section-label">03 / EDUCATION</div><h2 class="section-title">Academic foundation.</h2>
+    <article class="education"><div class="edu-icon">✦</div><div>
+      <h3>Bachelor of Science in Computer Science and Engineering</h3>
+      <p>University of Creative Technology Chittagong</p>
+      <span class="tag">Graduated · 2026</span>
+    </div></article>
+  </div></section>
 
-    <div class="section-label">03 / EDUCATION</div>
-    <h2 class="section-title">Academic foundation.</h2>
+  <section id="journey"><div class="container">
+    <div class="section-label">04 / LEARNING & INVOLVEMENT</div><h2 class="section-title">Beyond the classroom.</h2>
+    <div class="journey-grid">
+      <article class="journey-card"><h3>Programming with Python</h3><div class="org">EDGE Project · Bangladesh Computer Council · ICT Division</div><p>Completed a 60-hour training programme focused on programming with Python.</p></article>
+      <article class="journey-card"><h3>Chittagong Science Carnival 4.0</h3><div class="org">Assistant Research & Innovation Secretary · UCTC Computer Club · 2025</div><p>Participated in the science carnival in an Assistant Research & Innovation Secretary role with the UCTC Computer Club.</p></article>
+      <article class="journey-card"><h3>Volunteer for Bangladesh</h3><div class="org">Core Volunteer</div><p>Community involvement through volunteering and participation in organised activities.</p></article>
+    </div>
+  </div></section>
 
-    <article class="education-card">
-      <div class="education-icon">✦</div>
+  <section id="projects"><div class="container">
+    <div class="section-label">05 / SELECTED WORK</div><h2 class="section-title">Projects I've explored.</h2>
+    <p class="skills-intro">Selected academic and personal work. Open each repository to review its source files and documentation.</p>
+    <div class="project-grid">
+      <article class="project">
+        <div class="project-top"><span class="project-type">Algorithm · Python</span><span class="project-icon">⌁</span></div>
+        <h3>A* Maze Solver</h3>
+        <p>A Python implementation of the A* search algorithm to find an optimal path through a grid-based maze, using Euclidean distance and allowing diagonal movement.</p>
+        <div class="tags"><span>Python</span><span>A* Search</span><span>Pathfinding</span><span>Jupyter Notebook</span></div>
+        <div class="project-links"><a href="https://github.com/laila-afyea-bhuiyan/astar-maze-solver" target="_blank" rel="noopener noreferrer">View Source Code ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="project-type">Web Application · Python</span><span class="project-icon">▦</span></div>
+        <h3>Building & Shop Management System</h3>
+        <p>The repository describes a Flask and SQLite-based web dashboard for adding, viewing and deleting building or shop property records.</p>
+        <div class="tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>Web Dashboard</span></div>
+        <div class="project-links"><a href="https://github.com/laila-afyea-bhuiyan/building-shop-management-system" target="_blank" rel="noopener noreferrer">View Repository ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="project-type">Machine Learning · Classification</span><span class="project-icon">⌘</span></div>
+        <h3>Cyber Crime Level Classification</h3>
+        <p>A machine-learning project that classifies Indian States and Union Territories into low and high cyber-crime levels, using preprocessing, SMOTE, feature selection, PCA and multiple classification algorithms.</p>
+        <div class="tags"><span>Machine Learning</span><span>SMOTE</span><span>Feature Selection</span><span>PCA</span></div>
+        <div class="project-links"><a href="https://github.com/laila-afyea-bhuiyan/cyber-crime-level-classification" target="_blank" rel="noopener noreferrer">View Source Code ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="project-type">Personal Project · 2026</span><span class="project-icon">✧</span></div>
+        <h3>Personal Developer Portfolio</h3>
+        <p>A responsive website presenting my education, technical skills, projects and professional links, published using GitHub Pages.</p>
+        <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>GitHub Pages</span></div>
+        <div class="project-links"><a href="https://laila-afyea-bhuiyan.github.io/" target="_blank" rel="noopener noreferrer">Live Website ↗</a><a href="https://github.com/laila-afyea-bhuiyan/laila-afyea-bhuiyan.github.io" target="_blank" rel="noopener noreferrer">Source Code ↗</a></div>
+      </article>
+    </div>
+  </div></section>
 
-      <div>
-        <h3>
-          Bachelor of Science in Computer Science
-          and Engineering
-        </h3>
-
-        <p>
-          University of Creative Technology Chittagong
-        </p>
-
-        <span class="year-tag">Graduated · 2026</span>
+  <section id="contact"><div class="container">
+    <div class="section-label">06 / CONTACT</div><h2 class="section-title">Let's connect.</h2>
+    <div class="contact-grid">
+      <div class="contact-panel"><h3>Open to conversations and opportunities.</h3><p>I'm interested in entry-level roles, collaborative projects and opportunities to keep learning and contribute to meaningful technology work.</p>
+        <div class="actions"><a class="btn primary" href="mailto:odree.afyea@gmail.com?subject=Professional%20Enquiry">Send an Email ↗</a><a class="btn secondary" href="Laila_Afyea_Bhuiyan_Resume.pdf" download>Download Resume ↓</a></div>
       </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- TRAINING AND ACTIVITIES -->
-<section id="journey">
-  <div class="container">
-
-    <div class="section-label">04 / LEARNING & INVOLVEMENT</div>
-    <h2 class="section-title">Beyond the classroom.</h2>
-
-    <div class="timeline">
-
-      <article class="timeline-card">
-        <h3>Programming with Python</h3>
-        <div class="organisation">
-          EDGE Project · Bangladesh Computer Council
-          · ICT Division
-        </div>
-        <p>
-          Completed a 60-hour training programme
-          focused on programming with Python.
-        </p>
-      </article>
-
-      <article class="timeline-card">
-        <h3>Chittagong Science Carnival 4.0</h3>
-        <div class="organisation">
-          UCTC Computer Club · 2025
-        </div>
-        <p>
-          Participated as Assistant Research &
-          Innovation Secretary, contributing to
-          student-led science and technology activities.
-        </p>
-      </article>
-
-      <article class="timeline-card">
-        <h3>Volunteer for Bangladesh</h3>
-        <div class="organisation">
-          Core Volunteer
-        </div>
-        <p>
-          Community involvement through volunteering
-          and participation in organised activities.
-        </p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-
-    <div class="section-label">05 / SELECTED WORK</div>
-    <h2 class="section-title">Projects & experiments.</h2>
-
-    <div class="project-panel">
-      <h3>My project showcase is evolving.</h3>
-
-      <p>
-        I'm preparing to showcase academic and
-        personal projects with their technologies,
-        key features, documentation and source code.
-        This section will be updated as projects
-        are completed and published.
-      </p>
-
-      <span class="project-status">
-        PROJECT PORTFOLIO IN PROGRESS
-      </span>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-
-    <div class="contact-box">
-
-      <div class="section-label">06 / CONTACT</div>
-
-      <h2 class="section-title">Let's connect.</h2>
-
-      <p>
-        I'm interested in connecting with fellow
-        developers, exploring learning opportunities
-        and contributing to meaningful technology
-        projects. Feel free to reach out.
-      </p>
-
-      <div class="contact-buttons">
-
-        <a class="btn btn-primary"
-           href="https://www.linkedin.com/in/laila-afyea-bhuiyan-728592324/"
-           target="_blank" rel="noopener noreferrer">
-          LinkedIn ↗
-        </a>
-
-        <a class="btn btn-secondary"
-           href="https://github.com/laila-afyea-bhuiyan"
-           target="_blank" rel="noopener noreferrer">
-          GitHub ↗
-        </a>
-
+      <div class="contact-panel">
+        <div class="contact-item"><small>Email</small><a href="mailto:odree.afyea@gmail.com">odree.afyea@gmail.com</a></div>
+        <div class="contact-item"><small>GitHub</small><a href="https://github.com/laila-afyea-bhuiyan" target="_blank" rel="noopener noreferrer">github.com/laila-afyea-bhuiyan</a></div>
+        <div class="contact-item"><small>LinkedIn</small><a href="https://www.linkedin.com/in/laila-afyea-bhuiyan-728592324/" target="_blank" rel="noopener noreferrer">linkedin.com/in/laila-afyea-bhuiyan</a></div>
+        <div class="contact-item"><small>Portfolio</small><a href="https://laila-afyea-bhuiyan.github.io/">laila-afyea-bhuiyan.github.io</a></div>
       </div>
     </div>
-  </div>
-</section>
-
+  </div></section>
 </main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container footer-inner">
-    <span>Designed & developed by
-      <strong>Laila Afyea Bhuiyan</strong>
-    </span>
-    <span>© <span id="year">2026</span> · All rights reserved.</span>
-  </div>
-</footer>
-
-<script>
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-</script>
-
+<footer><div class="container footer-inner"><span>Designed & developed by <strong>Laila Afyea Bhuiyan</strong></span><span>© <span id="year">2026</span> · All rights reserved.</span></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
